@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Netlify Server needs Node 24+
+  NODE_VERSION = "24"
+
+[dev]
+  command = "npm run dev"
+  targetPort = 5173

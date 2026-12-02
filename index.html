@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Ticker Data</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <p class="eyebrow">Account Ticker Data</p>
+        <h1>Turn a list of tickers into a dividend &amp; price report.</h1>
+        <p class="lede">
+          Upload <code>AccountTicker.csv</code>, look up each symbol on Yahoo Finance, then save
+          <code>AccountTickerData.csv</code> or print a one-page PDF.
+        </p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="step" aria-labelledby="step1">
+        <span class="step-num">1</span>
+        <div class="step-body">
+          <h2 id="step1">Choose the ticker file</h2>
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" />
+            <span class="drop-title" id="drop-title">Drop AccountTicker.csv here, or click to browse</span>
+            <span class="drop-hint">Format: <code>Ticker,Ticker,…</code> (commas or one per line)</span>
+          </label>
+          <div class="chips" id="chips" hidden></div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="step2">
+        <span class="step-num">2</span>
+        <div class="step-body">
+          <h2 id="step2">Look up Yahoo Finance data</h2>
+          <div class="actions">
+            <button class="btn primary" id="fetch" disabled>Get ticker data</button>
+            <div class="progress" id="progress" hidden>
+              <div class="bar"><span id="bar-fill"></span></div>
+              <span class="progress-text" id="progress-text"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="step3">
+        <span class="step-num">3</span>
+        <div class="step-body">
+          <h2 id="step3">Save or print</h2>
+          <div class="actions">
+            <button class="btn" id="csv" disabled>Save AccountTickerData.csv</button>
+            <button class="btn" id="pdf" disabled>Create PDF (letter, landscape)</button>
+          </div>
+          <p class="note" id="save-note">
+            Chrome and Edge let you pick the folder (e.g. Downloads). Other browsers save to your default
+            downloads folder.
+          </p>
+        </div>
+      </section>
+
+      <section class="results" id="results" hidden>
+        <div class="results-head">
+          <h2>Results</h2>
+          <span id="summary"></span>
+        </div>
+        <div class="table-scroll">
+          <table id="table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      Data from Yahoo Finance's free, unofficial service. It can be delayed or incomplete. Not investment advice.
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
